@@ -143,6 +143,10 @@ public enum MaterialShape {
         return path;
     }
 
+    public Shape createShape() {
+        return createShape(DEFAULT_SIZE);
+    }
+
     public Shape createShape(double size) {
         double scale = size / DEFAULT_SIZE;
         SVGPath svg = new SVGPath();

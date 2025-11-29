@@ -28,15 +28,26 @@ tasks.withType<JavaCompile> {
     targetCompatibility = "17"
 }
 
-val mainClassName = "org.glavo.shapes.DemoApplication"
+// val mainClassName = "org.glavo.shapes.ShapesDemo"
+val mainClassName = "org.glavo.shapes.AnimationDemo"
+
+val addOpens = listOf(
+    "javafx.graphics/javafx.scene.shape",
+    "javafx.graphics/com.sun.javafx.geom",
+    "javafx.graphics/com.sun.javafx.geom.transform",
+    "javafx.graphics/com.sun.javafx.scene.shape",
+    "javafx.graphics/com.sun.javafx.sg.prism",
+)
 
 application {
     mainClass.set(mainClassName)
+    applicationDefaultJvmArgs = addOpens.map { "--add-opens=$it=ALL-UNNAMED" }
 }
 
 tasks.withType<Jar> {
     manifest.attributes(
         "Main-Class" to mainClassName,
-        "Enable-Native-Access" to "ALL-UNNAMED"
+        "Enable-Native-Access" to "ALL-UNNAMED",
+        "Add-Opens" to addOpens.joinToString(" ")
     )
 }
