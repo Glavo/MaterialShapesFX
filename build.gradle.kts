@@ -22,13 +22,20 @@ plugins {
     id("org.glavo.load-maven-publish-properties") version "0.1.0"
 }
 
-group = "org.glavo"
-version = "0.1.0" + "-SNAPSHOT"
-description = "Material 3 shapes for JavaFX"
+allprojects {
+    apply {
+        plugin("java")
+    }
 
-repositories {
-    mavenCentral()
+    group = "org.glavo"
+    version = "0.1.0" + "-SNAPSHOT"
+
+    repositories {
+        mavenCentral()
+    }
 }
+
+description = "Material 3 shapes for JavaFX"
 
 dependencies {
     compileOnlyApi("org.jetbrains:annotations:26.0.2")
@@ -45,7 +52,8 @@ java {
 }
 
 tasks.withType<JavaCompile> {
-    options.release.set(11)
+    sourceCompatibility = "11"
+    targetCompatibility = "11"
 }
 
 tasks.withType<Javadoc> {
