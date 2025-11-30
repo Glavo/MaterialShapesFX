@@ -15,7 +15,6 @@
  */
 package org.glavo.shapes;
 
-import javafx.animation.FillTransition;
 import javafx.animation.Transition;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.ObjectPropertyBase;
@@ -62,8 +61,10 @@ public class MorphTransition extends Transition {
         }
     }
 
-    private final Object fromShape;
-    private final Object toShape;
+    private final Shape fromShape;
+    private final Shape toShape;
+    private final Object fromShapeImpl;
+    private final Object toShapeImpl;
     private final WritableValue<? super Shape> targetValue;
 
     private final Object shapeEvaluator;
@@ -78,8 +79,10 @@ public class MorphTransition extends Transition {
 
     public MorphTransition(Shape fromShape, Shape toShape, WritableValue<? super Shape> targetValue) {
         try {
-            this.fromShape = TO_IMPL_SHAPE.invokeExact(fromShape);
-            this.toShape = TO_IMPL_SHAPE.invokeExact(toShape);
+            this.fromShape = fromShape;
+            this.toShape = toShape;
+            this.fromShapeImpl = TO_IMPL_SHAPE.invokeExact(fromShape);
+            this.toShapeImpl = TO_IMPL_SHAPE.invokeExact(toShape);
             this.targetValue = targetValue;
         } catch (Throwable e) {
             throw new RuntimeException(e);
@@ -89,7 +92,7 @@ public class MorphTransition extends Transition {
     @Override
     protected void interpolate(double frac) {
         try {
-            Object result = SHAPE_EVALUATOR_EVALUATE.invokeExact(shapeEvaluator, fromShape, toShape, (float) frac);
+            Object result = SHAPE_EVALUATOR_EVALUATE.invokeExact(shapeEvaluator, fromShapeImpl, toShapeImpl, (float) frac);
             targetValue.setValue((Path) TO_SHAPE.invokeExact(result));
         } catch (Throwable e) {
             throw new RuntimeException(e);

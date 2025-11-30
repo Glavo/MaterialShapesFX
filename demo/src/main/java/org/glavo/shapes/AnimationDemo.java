@@ -222,6 +222,9 @@ public final class AnimationDemo extends Application {
         primaryStage.setTitle("MaterialShapesFX Demo");
 
         Duration duration = Duration.seconds(1);
+        Interpolator interpolator = EASE_IN_OUT_CUBIC_EMPHASIZED;
+
+
         var transition = new SequentialTransition();
 
         Region region = new Region();
@@ -245,7 +248,7 @@ public final class AnimationDemo extends Application {
 
             MorphTransition morph = new MorphTransition(from, to, region.shapeProperty());
             morph.setDuration(duration);
-            morph.setInterpolator(EASE_IN_OUT_CUBIC_EMPHASIZED);
+            morph.setInterpolator(interpolator);
             transition.getChildren().add(morph);
         }
         transition.setCycleCount(Animation.INDEFINITE);
@@ -259,7 +262,7 @@ public final class AnimationDemo extends Application {
 
         RotateTransition rotate = new RotateTransition(duration, region);
         rotate.setByAngle(180);
-        rotate.setInterpolator(EASE_IN_OUT_CUBIC_EMPHASIZED);
+        rotate.setInterpolator(interpolator);
         rotate.setDuration(duration);
         rotate.setCycleCount(Animation.INDEFINITE);
 
